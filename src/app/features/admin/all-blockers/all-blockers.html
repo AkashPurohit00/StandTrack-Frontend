@@ -1,0 +1,44 @@
+<div class="p-6 bg-black min-h-screen">
+    <!--Page Title-->
+    <div class="flex items-center justify-between mb-6">
+   <div>
+     <h1 class="text-3xl font-bold text-white">Open Blockers</h1>
+    <p class="text-gray-500 mt-1">Showing all the blockers with open status</p>
+   </div>
+    </div>
+    <!--Error Message-->
+    <div *ngIf="errorMessage" class="mb-6 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{{errorMessage}}</div>
+   <!--Loading-->
+    <div *ngIf="loading" class="text-gray-600 text-sm text-center py-8">Loading...</div>
+    <!--Blockers Table-->
+    <div *ngIf="!loading" class="bg-black border border-white/10 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full table-fixed">
+  <thead>
+    <tr class="border-b border-white/10">
+      <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-6 py-4 w-[20%]">Employee</th>
+      <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-6 py-4 w-[45%]">Blocker</th>
+      <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-6 py-4 w-[15%]">Status</th>
+      <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-6 py-4 w-[20%]">Raised On</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let blocker of blockers" class="border-b border-white/5 hover:bg-white/5 transition-all duration-150">
+      <td class="px-6 py-4 text-gray-300 text-sm">{{ blocker.userName || 'Unknown' }}</td>
+      <td class="px-6 py-4 text-gray-400 text-sm wrap-break-word">{{ blocker.blockerText }}</td>
+      <td class="px-6 py-4">
+        <span class="px-3 py-1 rounded-lg text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">{{ blocker.status }}</span>
+      </td>
+      <td class="px-6 py-4 text-gray-500 text-sm whitespace-nowrap">{{ blocker.raisedOn | date:'dd MMM yyyy, HH:mm' }}</td>
+    </tr>
+    <tr *ngIf="blockers.length === 0">
+      <td colspan="4" class="text-center text-gray-600 text-sm py-10">No open blockers found</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+    </div>
+
+
+</div>
+     

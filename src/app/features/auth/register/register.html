@@ -1,0 +1,107 @@
+<div class="p-6 bg-[#0a0a0a] min-h-screen">
+
+  <!-- Page Title -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-white">Add New User</h1>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="mb-6 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex justify-between items-center">
+    <span>{{ errorMessage }}</span>
+    <button (click)="clearMessage()" class="text-red-400 hover:text-red-300 ml-4">✕</button>
+  </div>
+
+  <!-- Form Card -->
+  <div class="bg-black border border-white/10 rounded-xl p-6 max-w-xl ml-auto mr-auto">
+    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <!-- Full Name -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 mb-2 tracking-widest uppercase">Full Name</label>
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Enter full name"
+          class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/25 transition duration-200"
+          [class.border-red-500]="f['name'].invalid && f['name'].touched"
+        />
+        <p *ngIf="f['name'].touched && f['name'].errors?.['required']" class="mt-1 text-red-400 text-xs">Name is required</p>
+        <p *ngIf="f['name'].touched && f['name'].errors?.['minlength']" class="mt-1 text-red-400 text-xs">Name must be at least 2 characters</p>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 mb-2 tracking-widest uppercase">Email Address</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter email address"
+          class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/25 transition duration-200"
+          [class.border-red-500]="f['email'].invalid && f['email'].touched"
+        />
+        <p *ngIf="f['email'].touched && f['email'].errors?.['required']" class="mt-1 text-red-400 text-xs">Email is required</p>
+        <p *ngIf="f['email'].touched && f['email'].errors?.['email']" class="mt-1 text-red-400 text-xs">Please enter a valid email</p>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 mb-2 tracking-widest uppercase">Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Minimum 6 characters"
+          class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/25 transition duration-200"
+          [class.border-red-500]="f['password'].invalid && f['password'].touched"
+        />
+        <p *ngIf="f['password'].touched && f['password'].errors?.['required']" class="mt-1 text-red-400 text-xs">Password is required</p>
+        <p *ngIf="f['password'].touched && f['password'].errors?.['minlength']" class="mt-1 text-red-400 text-xs">Password must be at least 6 characters</p>
+      </div>
+
+      <!-- Department -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 mb-2 tracking-widest uppercase">Department</label>
+        <select
+          formControlName="departmentId"
+          class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-white/25 transition duration-200"
+          [class.border-red-500]="f['departmentId'].invalid && f['departmentId'].touched"
+        >
+          <option value="" disabled selected class="bg-black">Select Department</option>
+          <option *ngFor="let dept of depts" [value]="dept.id" class="bg-black">{{ dept.departmentName }}</option>
+        </select>
+        <p *ngIf="f['departmentId'].touched && f['departmentId'].errors?.['required']" class="mt-1 text-red-400 text-xs">Please select a department</p>
+      </div>
+
+      <!-- Role -->
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 mb-2 tracking-widest uppercase">Role</label>
+        <select
+          formControlName="role"
+          class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white text-sm focus:outline-none focus:border-white/25 transition duration-200"
+          [class.border-red-500]="f['role'].invalid && f['role'].touched"
+        >
+          <option value="" disabled selected class="bg-black">Select Role</option>
+          <option *ngFor="let role of roles" [value]="role.value" class="bg-black">{{ role.label }}</option>
+        </select>
+        <p *ngIf="f['role'].touched && f['role'].errors?.['required']" class="mt-1 text-red-400 text-xs">Please select a role</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-3 pt-2">
+        <button
+          type="button"
+          (click)="router.navigate(['/admin/users'])"
+          class="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm rounded-lg transition-all duration-200">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="loading"
+          class="px-6 py-3 bg-white text-black text-sm font-semibold rounded-lg hover:bg-gray-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+          {{ loading ? 'Creating...' : 'Create User' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

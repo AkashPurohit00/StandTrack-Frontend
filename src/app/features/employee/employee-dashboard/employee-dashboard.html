@@ -1,0 +1,84 @@
+<div class="p-6 bg-[#0a0a0a] min-h-screen">
+
+  <!-- Welcome Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-white">Employee Dashboard</h1>
+    
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="mb-6 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-gray-600 text-sm text-center py-8">Loading...</div>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!loading">
+
+    <!-- Today's Standup Status -->
+    <div class="bg-black border border-white/10 rounded-xl p-5 mb-6 flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm mb-1">Today's Standup</p>
+        <p class="text-white font-semibold">
+          {{ dashboardData.hasSubmittedToday ? 'Submitted' : 'Not Submitted Yet' }}
+        </p>
+        <p *ngIf="dashboardData.hasSubmittedToday" class="text-gray-600 text-xs mt-1">
+          You have already submitted today's standup
+        </p>
+      </div>
+      <button
+        *ngIf="!dashboardData.hasSubmittedToday"
+        (click)="goto('/employee/submit-standup')"
+        class="px-4 py-2 bg-white text-black text-sm font-semibold rounded-lg hover:bg-gray-200 transition-all duration-200">
+        Submit Now
+      </button>
+      <span *ngIf="dashboardData.hasSubmittedToday" class="text-gray-600 text-sm border border-white/10 px-4 py-2 rounded-lg">
+        Done for today
+      </span>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+
+      <div class="bg-black border border-white/10 rounded-xl p-5">
+        <p class="text-gray-500 text-sm mb-3">Total Standups</p>
+        <p class="text-4xl font-bold text-white">{{ dashboardData.totalStandupsSubmitted }}</p>
+      </div>
+
+      <div 
+           class="bg-black border border-white/10 rounded-xl p-5 cursor-pointer hover:border-white/25 transition-all duration-200">
+        <p class="text-gray-500 text-sm mb-3">Open Blockers</p>
+        <p class="text-4xl font-bold text-white">{{ dashboardData.openBlockers }}</p>
+      </div>
+
+      <div 
+           class="bg-black border border-white/10 rounded-xl p-5 cursor-pointer hover:border-white/25 transition-all duration-200">
+        <p class="text-gray-500 text-sm mb-3">Resolved Blockers</p>
+        <p class="text-4xl font-bold text-white">{{ dashboardData.resolvedBlockers }}</p>
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-black border border-white/10 rounded-xl p-5">
+      <h2 class="text-white font-semibold mb-4">Quick Actions</h2>
+      <div class="flex flex-wrap gap-3">
+        <button
+          (click)="goto('/employee/submit-standup')"
+          [disabled]="dashboardData.hasSubmittedToday"
+          class="px-4 py-2 bg-white text-black text-sm font-semibold rounded-lg hover:bg-gray-200 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+          {{ dashboardData.hasSubmittedToday ? 'Already Submitted Today' : 'Submit Standup' }}
+        </button>
+        <button
+          (click)="goto('/employee/my-history')"
+          class="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm rounded-lg transition-all duration-200">
+          View History
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>

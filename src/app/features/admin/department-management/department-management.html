@@ -1,0 +1,93 @@
+<div class="p-6 bg-[#0a0a0a] min-h-screen">
+
+  <!-- Page Title -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-white">Departments</h1>
+    <p class="text-gray-500 mt-1">Manage your organization departments</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="mb-6 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex justify-between items-center">
+    <span>{{ errorMessage }}</span>
+    <button (click)="clearMessage()" class="text-red-400 hover:text-red-300 ml-4">✕</button>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="mb-6 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-sm flex justify-between items-center">
+    <span>{{ successMessage }}</span>
+    <button (click)="clearMessage()" class="text-gray-400 hover:text-gray-300 ml-4">✕</button>
+  </div>
+
+  <!-- Add Department Form -->
+  <div class="bg-black border border-white/10 rounded-xl p-5 mb-8">
+    <h2 class="text-white font-semibold mb-4">Add New Department</h2>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input
+        type="text"
+        [(ngModel)]="departmentName"
+        placeholder="Enter department name"
+        class="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/25 transition duration-200"
+      />
+
+      <button
+        (click)="addDepartment()"
+        [disabled]="loading"
+        class="px-6 py-3 bg-white text-black text-sm font-semibold rounded-lg hover:bg-gray-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+        {{ loading ? 'Saving...' : 'Add Department' }}
+      </button>
+
+      <button
+        (click)="departmentName = ''"
+        class="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm rounded-lg transition-all duration-200">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Department Table -->
+  <div class="bg-black border border-white/10 rounded-xl overflow-hidden">
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-gray-600 text-sm text-center py-8">
+      Loading...
+    </div>
+
+    <div *ngIf="!loading" class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-white/10">
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Department</th>
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Employees</th>
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Manager</th>
+            <th class="text-right text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let dept of departments" class="border-b border-white/5 hover:bg-white/5 transition-all duration-150">
+            <td class="px-5 py-4 text-white text-sm">{{ dept.departmentName }}</td>
+            <td class="px-5 py-4 text-gray-400 text-sm">{{ getEmployeeCount(dept.id) }}</td>
+            <td class="px-5 py-4 text-gray-400 text-sm">{{ getManagerName(dept.id) }}</td>
+            <td class="px-5 py-4 text-right">
+              <button
+                (click)="deleteDepartment(dept.id, dept.departmentName)"
+                class="text-red-400 hover:text-red-300 text-sm px-3 py-1 rounded-lg hover:bg-red-500/10 transition-all duration-200">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <!-- No records -->
+          <tr *ngIf="departments.length === 0">
+            <td colspan="4" class="text-center text-gray-600 text-sm py-10">
+              No departments found. Add your first department above.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

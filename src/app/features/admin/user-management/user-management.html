@@ -1,0 +1,105 @@
+<div class="p-6 bg-[#0a0a0a] min-h-screen">
+
+  <!-- Page Title -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-white">Users</h1>
+    <p class="text-gray-500 mt-1">Manage employees and managers</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="mb-6 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex justify-between items-center">
+    <span>{{ errorMessage }}</span>
+    <button (click)="clearMessage()" class="text-red-400 hover:text-red-300 ml-4">✕</button>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="mb-6 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-sm flex justify-between items-center">
+    <span>{{ successMessage }}</span>
+    <button (click)="clearMessage()" class="text-gray-400 hover:text-gray-300 ml-4">✕</button>
+  </div>
+
+  <!-- Search -->
+  <div class="mb-6">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Search by name, email, role or department..."
+      class="w-full max-w-md px-4 py-3 bg-black border border-white/10 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/25 transition duration-200"
+    />
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-gray-600 text-sm text-center py-8">
+    Loading...
+  </div>
+
+  <!-- User Table -->
+  <div *ngIf="!loading" class="bg-black border border-white/10 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-white/10">
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Name</th>
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Email</th>
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Role</th>
+            <th class="text-left text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Department</th>
+            <th class="text-right text-gray-500 text-xs font-semibold uppercase tracking-widest px-5 py-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let user of getFilteredUsers();"
+              class="border-b border-white/5 hover:bg-white/5 transition-all duration-150">
+
+            <td class="px-5 py-4 text-white text-sm">{{ user.name }}</td>
+            <td class="px-5 py-4 text-gray-400 text-sm">{{ user.email }}</td>
+
+            <td class="px-5 py-4">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-gray-300">
+                {{ user.role }}
+              </span>
+            </td>
+
+            <td class="px-5 py-4 text-gray-400 text-sm">{{ user.departmentName || 'Not Assigned' }}</td>
+
+            <td class="px-5 py-4 text-right">
+              <div class="flex items-center justify-end gap-2">
+
+                <button
+                  *ngIf="user.role === 'Employee'"
+                  (click)="promoteUser(user.id)"
+                  class="text-gray-400 hover:text-white text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/25 transition-all duration-200">
+                  Promote
+                </button>
+
+                <button
+                  *ngIf="user.role === 'Manager'"
+                  (click)="demoteUser(user.id)"
+                  class="text-gray-400 hover:text-white text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/25 transition-all duration-200">
+                  Demote
+                </button>
+
+                <button
+                  *ngIf="user.role !== 'Admin'"
+                  (click)="deleteUser(user.id, user.name)"
+                  class="text-red-400 hover:text-red-300 text-xs px-3 py-1.5 rounded-lg border border-red-500/20 hover:border-red-500/40 hover:bg-red-500/10 transition-all duration-200">
+                  Delete
+                </button>
+
+              </div>
+            </td>
+          </tr>
+
+          <!-- No records -->
+          <tr *ngIf="getFilteredUsers().length === 0">
+            <td colspan="6" class="text-center text-gray-600 text-sm py-10">
+              {{ users.length === 0 ? 'No users found.' : 'No users match your search.' }}
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
