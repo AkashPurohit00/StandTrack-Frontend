@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { enviroment } from '../../../environments/environment';
+import { enviroment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
